@@ -182,9 +182,9 @@
        y="-51"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect16"
-       style="opacity:0.8" />
+       style="opacity:1" />
   </g>
   <g
      id="topleft"
@@ -218,9 +218,9 @@
        y="-51"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect25"
-       style="opacity:0.8" />
+       style="opacity:1" />
   </g>
   <g
      id="bottomleft"
@@ -254,9 +254,9 @@
        y="916.35999"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect34"
-       style="opacity:0.8" />
+       style="opacity:1" />
   </g>
   <g
      id="right"
@@ -267,9 +267,9 @@
        y="916.35999"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect37"
-       style="opacity:0.8" />
+       style="opacity:1" />
   </g>
   <g
      id="center"
@@ -287,9 +287,9 @@
        y="916.35999"
        width="32"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect42"
-       style="opacity:0.8" />
+       style="opacity:1" />
   </g>
   <rect
      id="hint-top-inset"
