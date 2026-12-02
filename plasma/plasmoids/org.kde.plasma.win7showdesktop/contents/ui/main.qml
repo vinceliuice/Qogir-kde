@@ -17,81 +17,33 @@
 	51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-import QtQuick 2.7
-import QtQuick.Layouts 1.1
+import QtQuick
+import QtQuick.Layouts
 
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
-// import org.kde.plasma.components 2.0 as PlasmaComponents
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.kirigami as Kirigami
+import org.kde.kwindowsystem
 
-import org.kde.plasma.private.showdesktop 0.1
+import org.kde.draganddrop as DragAndDrop
+import org.kde.taskmanager as TaskManager
 
-import org.kde.draganddrop 2.0 as DragAndDrop
-import org.kde.taskmanager 0.1 as TaskManager
-
-Item {
+PlasmoidItem {
 	id: widget
 
 	Layout.minimumWidth: Layout.maximumWidth
 	Layout.minimumHeight: Layout.maximumHeight
 
-	// In Latte, widgets are always Mutable.
-	property bool isInLatte: false // Latte v8
-	// Latte will set inEditMode=true when editing the dock.
-	// https://techbase.kde.org/LatteDock#latteBridge
-	property QtObject latteBridge: null // Latte v9
-	readonly property bool inLatte: latteBridge !== null
-
-	readonly property bool isWidgetUnlocked: {
-		if (isInLatte) { // Latte v8
-			return false
-		} else if (inLatte) { // Latte v9
-			return latteBridge.inEditMode
-		} else if (plasmoid.immutability != PlasmaCore.Types.Mutable) { // Plasma 5.17 and below
-			return false
-		} else { // Plasma 5.18
-			return widget.editMode
-		}
-	}
-
-	//--- containment.editMode detector
-	property var containmentInterface: null
-	readonly property bool editMode: containmentInterface ? containmentInterface.editMode : false
-	onParentChanged: {
-		if (parent) {
-			for (var obj = widget, depth = 0; !!obj; obj = obj.parent, depth++) {
-				// console.log('depth', depth, 'obj', obj)
-				if (obj.toString().startsWith('ContainmentInterface')) {
-					// desktop containment / plasmoidviewer
-					// Note: This doesn't always work. FolderViewDropArea may not yet have
-					//       ContainmentInterface as a parent when this loop runs.
-					if (typeof obj['editMode'] === 'boolean') {
-						// console.log('\t', 'obj.editMode', obj.editMode, typeof obj['editMode'])
-						widget.containmentInterface = obj
-						break
-					}
-				} else if (obj.toString().startsWith('DeclarativeDropArea')) {
-					// panel containment
-					if (typeof obj['Plasmoid'] !== 'undefined' && obj['Plasmoid'].toString().startsWith('ContainmentInterface')) {
-						if (typeof obj['Plasmoid']['editMode'] === 'boolean') {
-							// console.log('\t', 'obj.Plasmoid', obj.Plasmoid, typeof obj['Plasmoid']) // ContainmentInterface
-							// console.log('\t', 'obj.Plasmoid.editMode', obj.Plasmoid.editMode, typeof obj['Plasmoid']['editMode'])
-							widget.containmentInterface = obj.Plasmoid
-							break
-						}
-					}
-				}
-			}
-		}
-	}
+	readonly property bool isWidgetUnlocked: Plasmoid.containment.corona.editMode
 
 	//---
-	property int iconSize: units.iconSizes.smallMedium
+	property int iconSize: Kirigami.Units.iconSizes.smallMedium
 	property int size: {
 		if (isWidgetUnlocked) {
 			return iconSize
 		} else {
-			return Math.max(1, plasmoid.configuration.size) * units.devicePixelRatio
+			return Math.max(1, Plasmoid.configuration.size)
 		}
 	}
 
@@ -101,8 +53,8 @@ Item {
 
 	//---
 	state: {
-		if (plasmoid.formFactor == PlasmaCore.Types.Vertical) return "vertical"
-		if (plasmoid.formFactor == PlasmaCore.Types.Horizontal) return "horizontal"
+		if (Plasmoid.formFactor == PlasmaCore.Types.Vertical) return "vertical"
+		if (Plasmoid.formFactor == PlasmaCore.Types.Horizontal) return "horizontal"
 		return "square"
 	}
 
@@ -110,18 +62,18 @@ Item {
 		State { name: "square"
 			PropertyChanges {
 				target: widget
-				Layout.minimumWidth: units.iconSizeHints.desktop
-				Layout.minimumHeight: units.iconSizeHints.desktop
+				Layout.minimumWidth: Kirigami.Units.iconSizes.medium
+				Layout.minimumHeight: Kirigami.Units.iconSizes.medium
 				Layout.maximumWidth: -1
 				Layout.maximumHeight: -1
-				iconSize: units.iconSizeHints.desktop
+				iconSize: Kirigami.Units.iconSizes.medium
 			}
 			PropertyChanges {
 				target: buttonRect
 				y: 0
 				x: 0
-				width: plasmoid.width
-				height: plasmoid.height
+				width: widget.width
+				height: widget.height
 			}
 			PropertyChanges {
 				target: edgeLine
@@ -134,9 +86,9 @@ Item {
 			// Assume it's on the bottom. Breeze has margins of top=4 right=5 bottom=1 left=N/A
 			PropertyChanges {
 				target: widget
-				Layout.maximumWidth: plasmoid.width
+				Layout.maximumWidth: widget.width
 				Layout.maximumHeight: widget.size // size + bottomMargin = totalHeight
-				iconSize: Math.min(plasmoid.width, units.iconSizes.smallMedium)
+				iconSize: Math.min(widget.width, Kirigami.Units.iconSizes.smallMedium)
 			}
 			PropertyChanges {
 				target: buttonRect
@@ -145,7 +97,7 @@ Item {
 			}
 			PropertyChanges {
 				target: edgeLine
-				height: 1 * units.devicePixelRatio
+				height: 1
 			}
 			AnchorChanges {
 				target: edgeLine
@@ -159,8 +111,8 @@ Item {
 			PropertyChanges {
 				target: widget
 				Layout.maximumWidth: widget.size // size + rightMargin = totalWidth
-				Layout.maximumHeight: plasmoid.height
-				iconSize: Math.min(plasmoid.height, units.iconSizes.smallMedium)
+				Layout.maximumHeight: widget.height
+				iconSize: Math.min(widget.height, Kirigami.Units.iconSizes.smallMedium)
 			}
 			PropertyChanges {
 				target: buttonRect
@@ -170,7 +122,7 @@ Item {
 			}
 			PropertyChanges {
 				target: edgeLine
-				width: 1 * units.devicePixelRatio
+				width: 1
 			}
 			AnchorChanges {
 				target: edgeLine
@@ -181,31 +133,34 @@ Item {
 		}
 	]
 
-	Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
+	preferredRepresentation: fullRepresentation
 	Plasmoid.onActivated: widget.performClick()
 
 	function performClick() {
-		if (plasmoid.configuration.click_action == 'minimizeall') {
+		if (Plasmoid.configuration.click_action == 'minimizeall') {
 			minimizeAll.toggleActive()
-		} else if (plasmoid.configuration.click_action == 'run_command') {
-			widget.exec(plasmoid.configuration.click_command)
+		} else if (Plasmoid.configuration.click_action == 'run_command') {
+			widget.exec(Plasmoid.configuration.click_command)
 		} else { // Default: showdesktop
 			showdesktop.showingDesktop = !showdesktop.showingDesktop
 		}
 	}
 
 	function performMouseWheelUp() {
-		widget.exec(plasmoid.configuration.mousewheel_up)
+		widget.exec(Plasmoid.configuration.mousewheel_up)
 	}
 
 	function performMouseWheelDown() {
-		widget.exec(plasmoid.configuration.mousewheel_down)
+		widget.exec(Plasmoid.configuration.mousewheel_down)
 	}
 
 	//--- ShowDesktop
-	// https://github.com/KDE/plasma-desktop/blob/master/applets/showdesktop/package/contents/ui/main.qml
-	ShowDesktop {
+	QtObject {
 		id: showdesktop
+
+		property bool showingDesktop: KWindowSystem.showingDesktop
+		onShowingDesktopChanged: KWindowSystem.showingDesktop = showingDesktop
+
 		property bool isPeeking: false
 		onIsPeekingChanged: {
 			if (isPeeking) {
@@ -214,19 +169,14 @@ Item {
 		}
 
 		function initPeeking() {
-			// console.log('initPeeking')
-			// console.log('showingDesktop', showingDesktop)
-			// console.log('peekTimer.running', peekTimer.running)
 			if (!showingDesktop) {
-				if (plasmoid.configuration.peekingEnabled) {
+				if (Plasmoid.configuration.peekingEnabled) {
 					peekTimer.restart()
 				}
 			}
 		}
 
 		function cancelPeek() {
-			// console.log('cancelPeek')
-			// console.log('peekTimer.running', peekTimer.running)
 			peekTimer.stop()
 			if (isPeeking) {
 				isPeeking = false
@@ -235,8 +185,14 @@ Item {
 		}
 	}
 
+	Connections {
+		target: KWindowSystem
+		function onShowingDesktopChanged() {
+			showdesktop.showingDesktop = KWindowSystem.showingDesktop
+		}
+	}
+
 	//--- MinimizeAll
-	// https://github.com/KDE/plasma-desktop/blob/master/applets/minimizeall/package/contents/ui/main.qml
 	QtObject {
 		id: minimizeAll
 		property bool active: false
@@ -251,14 +207,14 @@ Item {
 			target: tasksModel
 			enabled: minimizeAll.active
 
-			onActiveTaskChanged: {
+			function onActiveTaskChanged() {
 				if (tasksModel.activeTask.valid) { //to suppress changing focus to non windows, such as the desktop
 					minimizeAll.active = false
 					minimizeAll.minimizedClients = []
 				}
 			}
-			onVirtualDesktopChanged: minimizeAll.deactivate()
-			onActivityChanged: minimizeAll.deactivate()
+			function onVirtualDesktopChanged() { minimizeAll.deactivate() }
+			function onActivityChanged() { minimizeAll.deactivate() }
 		}
 
 		function activate() {
@@ -303,7 +259,7 @@ Item {
 
 	Timer {
 		id: peekTimer
-		interval: plasmoid.configuration.peekingThreshold
+		interval: Plasmoid.configuration.peekingThreshold
 		onTriggered: {
 			showdesktop.isPeeking = true
 		}
@@ -320,19 +276,11 @@ Item {
 
 		y: -topMargin
 		x: -leftMargin
-		width: leftMargin + plasmoid.width + rightMargin
-		height: topMargin + plasmoid.height + bottomMargin
+		width: leftMargin + widget.width + rightMargin
+		height: topMargin + widget.height + bottomMargin
 
 		Item {
 			anchors.fill: parent
-
-			// Rectangle {
-			// 	id: surfaceNormal
-			// 	anchors.fill: parent
-			// 	anchors.topMargin: 1
-			// 	color: "transparent"
-			// 	border.color: theme.buttonBackgroundColor
-			// }
 
 			Rectangle {
 				id: surfaceHovered
@@ -354,7 +302,7 @@ Item {
 				id: edgeLine
 				color: "transparent"
 				border.color: config.edgeColor
-				border.width: 1 * units.devicePixelRatio
+				border.width: 1
 			}
 
 			state: {
@@ -378,7 +326,7 @@ Item {
 					}
 				}
 			]
-	
+
 			transitions: [
 				Transition {
 					to: "normal"
@@ -399,32 +347,19 @@ Item {
 						showdesktop.isPeeking = false
 					} else {
 						peekTimer.stop()
-
-						if (true) {
-							widget.performClick()
-						} else {
-							showdesktop.showingDesktop = false
-							minimizeAll.toggleActive()
-						}
+						widget.performClick()
 					}
 				}
-				onEntered: {
-					// console.log('onEntered')
-					showdesktop.initPeeking()
-				}
-				onExited: {
-					// console.log('onExited')
-					showdesktop.cancelPeek()
-				}
-
+				onEntered: showdesktop.initPeeking()
+				onExited: showdesktop.cancelPeek()
 
 				// org.kde.plasma.volume
 				property int wheelDelta: 0
-				onWheel: {
+				onWheel: wheel => {
 					var delta = wheel.angleDelta.y || wheel.angleDelta.x
 					wheelDelta += delta
 					// Magic number 120 for common "one click"
-					// See: http://qt-project.org/doc/qt-5/qml-qtquick-wheelevent.html#angleDelta-prop
+					// See: https://doc.qt.io/qt-6/qml-qtquick-wheelevent.html#angleDelta-prop
 					while (wheelDelta >= 120) {
 						wheelDelta -= 120
 						widget.performMouseWheelUp()
@@ -439,40 +374,27 @@ Item {
 
 			DragAndDrop.DropArea {
 				anchors.fill: parent
-				onDragEnter: {
-					// console.log('showDesktopDropArea.onDragEnter')
-					// showdesktop.initPeeking()
+				onDragEnter: event => {
 					showdesktop.showingDesktop = true
 				}
 			}
 		}
-
-		// PlasmaComponents.Button {
-		// 	anchors.fill: parent
-		// 	// anchors.left: parent.left
-		// 	// anchors.top: parent.top + 3
-		// 	// anchors.right: parent.right + 5
-		// 	// anchors.bottom: parent.bottom + 5
-		// 	// width: parent.width
-		// 	// height: parent.height
-		// 	onClicked: showdesktop.showDesktop()
-		// }
 	}
 
-	PlasmaCore.IconItem {
+	Kirigami.Icon {
 		anchors.centerIn: parent
 		visible: widget.isWidgetUnlocked
 		source: "transform-move"
-		width: units.iconSizes.smallMedium
-		height: units.iconSizes.smallMedium
+		width: Kirigami.Units.iconSizes.smallMedium
+		height: Kirigami.Units.iconSizes.smallMedium
 	}
 
 	// org.kde.plasma.mediacontrollercompact
-	PlasmaCore.DataSource {
+	P5Support.DataSource {
 		id: executeSource
 		engine: "executable"
 		connectedSources: []
-		onNewData: {
+		onNewData: sourceName => {
 			//we get new data when the process finished, so we can remove it
 			disconnectSource(sourceName)
 		}
@@ -481,27 +403,26 @@ Item {
 		//Note: we assume that 'cmd' is executed quickly so that a previous call
 		//with the same 'cmd' has already finished (otherwise no new cmd will be
 		//added because it is already in the list)
-		executeSource.connectSource(cmd)
+		if (cmd) {
+			executeSource.connectSource(cmd)
+		}
 	}
 
-
-	Component.onCompleted: {
-		plasmoid.setAction("toggleLockWidgets", i18n("Toggle Lock Widgets (Plasma 5.18)"), "object-locked")
-		plasmoid.setAction("showdesktop", i18nd("plasma_applet_org.kde.plasma.showdesktop", "Show Desktop"), "user-desktop")
-		plasmoid.setAction("minimizeall", i18ndc("plasma_applet_org.kde.plasma.showdesktop", "@action", "Minimize All Windows"), "user-desktop")
-	}
-
-	//---
-	function action_toggleLockWidgets() {
-		var cmd = 'qdbus org.kde.plasmashell /PlasmaShell evaluateScript "lockCorona(!locked)"'
-		widget.exec(cmd)
-	}
-
-	function action_showdesktop() {
-		showdesktop.showingDesktop = true
-	}
-
-	function action_minimizeall() {
-		minimizeAll.toggleActive()
-	}
+	Plasmoid.contextualActions: [
+		PlasmaCore.Action {
+			text: i18n("Toggle Edit Mode")
+			icon.name: "document-edit"
+			onTriggered: Plasmoid.containment.corona.editMode = !Plasmoid.containment.corona.editMode
+		},
+		PlasmaCore.Action {
+			text: i18nd("plasma_applet_org.kde.plasma.showdesktop", "Show Desktop")
+			icon.name: "user-desktop"
+			onTriggered: showdesktop.showingDesktop = true
+		},
+		PlasmaCore.Action {
+			text: i18ndc("plasma_applet_org.kde.plasma.showdesktop", "@action", "Minimize All Windows")
+			icon.name: "user-desktop"
+			onTriggered: minimizeAll.toggleActive()
+		}
+	]
 }

@@ -18,11 +18,13 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import QtQuick 2.6
-import QtQuick.Layouts 1.1
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as Components
-import org.kde.plasma.private.digitalclock 1.0
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as Components
+import org.kde.plasma.private.digitalclock
+import org.kde.kirigami as Kirigami
 
 Item {
     id: main
@@ -32,28 +34,28 @@ Item {
     property bool isVertical
 
 
-    property bool showSeconds: plasmoid.configuration.showSeconds
-    property bool showLocalTimezone: plasmoid.configuration.showLocalTimezone
-    property bool showDate: plasmoid.configuration.showDate
-    property bool showSeparator: plasmoid.configuration.showSeparator
-    property int  horizontalPercentage: plasmoid.configuration.spinboxHorizontalPercentage
+    property bool showSeconds: Plasmoid.configuration.showSeconds
+    property bool showLocalTimezone: Plasmoid.configuration.showLocalTimezone
+    property bool showDate: Plasmoid.configuration.showDate
+    property bool showSeparator: Plasmoid.configuration.showSeparator
+    property int  horizontalPercentage: Plasmoid.configuration.spinboxHorizontalPercentage
     property var dateFormat: {
-        if (plasmoid.configuration.dateFormat === "custom") {
-            return plasmoid.configuration.customDateFormat; // str
-        } else if (plasmoid.configuration.dateFormat === "longDate") {
-            return Qt.SystemLocaleLongDate; // int
-        } else if (plasmoid.configuration.dateFormat === "isoDate") {
+        if (Plasmoid.configuration.dateFormat === "custom") {
+            return Plasmoid.configuration.customDateFormat; // str
+        } else if (Plasmoid.configuration.dateFormat === "longDate") {
+            return Qt.locale().dateFormat(Locale.LongFormat); // str
+        } else if (Plasmoid.configuration.dateFormat === "isoDate") {
             return Qt.ISODate; // int
         } else { // "shortDate"
-            return Qt.SystemLocaleShortDate; // int
+            return Qt.locale().dateFormat(Locale.ShortFormat); // str
         }
     }
 
-    property string lastSelectedTimezone: plasmoid.configuration.lastSelectedTimezone
-    property bool displayTimezoneAsCode: plasmoid.configuration.displayTimezoneAsCode
-    property int use24hFormat: plasmoid.configuration.use24hFormat
+    property string lastSelectedTimezone: Plasmoid.configuration.lastSelectedTimezone
+    property bool displayTimezoneAsCode: Plasmoid.configuration.displayTimezoneAsCode
+    property int use24hFormat: Plasmoid.configuration.use24hFormat
 
-    property string colorText: plasmoid.configuration.backgroundColorCheckBox ? plasmoid.configuration.backgroundColor : theme.textColor
+    property string colorText: Plasmoid.configuration.backgroundColorCheckBox ? Plasmoid.configuration.backgroundColor : Kirigami.Theme.textColor
     property string lastDate: ""
     property int tzOffset
 
@@ -61,9 +63,9 @@ Item {
     property int tzIndex: 0
 
     // if the date/timezone cannot be fit with the smallest font to its designated space
-    readonly property bool oneLineMode: false//plasmoid.formFactor === PlasmaCore.Types.Horizontal &&
-    //main.height <= 2 * theme.smallestFont.pixelSize //&& (main.showDate || timezoneLabel.visible)
-    //main.height <= 2 * theme.smallestFont.pixelSize && (main.showDate || timezoneLabel.visible)
+    readonly property bool oneLineMode: false//Plasmoid.formFactor === PlasmaCore.Types.Horizontal &&
+    //main.height <= 2 * Kirigami.Theme.smallFont.pixelSize //&& (main.showDate || timezoneLabel.visible)
+    //main.height <= 2 * Kirigami.Theme.smallFont.pixelSize && (main.showDate || timezoneLabel.visible)
 
     onDateFormatChanged: {
         setupLabels();
@@ -79,13 +81,13 @@ Item {
     onUse24hFormatChanged:         { timeFormatCorrection(Qt.locale().timeFormat(Locale.ShortFormat)) }
 
     Connections {
-        target: plasmoid.configuration
-        onSelectedTimeZonesChanged: {
+        target: Plasmoid.configuration
+        function onSelectedTimeZonesChanged() {
             // If the currently selected timezone was removed,
             // default to the first one in the list
-            var lastSelectedTimezone = plasmoid.configuration.lastSelectedTimezone;
-            if (plasmoid.configuration.selectedTimeZones.indexOf(lastSelectedTimezone) === -1) {
-                plasmoid.configuration.lastSelectedTimezone = plasmoid.configuration.selectedTimeZones[0];
+            var lastSelectedTimezone = Plasmoid.configuration.lastSelectedTimezone;
+            if (Plasmoid.configuration.selectedTimeZones.indexOf(lastSelectedTimezone) === -1) {
+                Plasmoid.configuration.lastSelectedTimezone = Plasmoid.configuration.selectedTimeZones[0];
             }
 
             setupLabels();
@@ -96,7 +98,7 @@ Item {
     states: [
         State {
             name: "horizontalPanel"
-            when: plasmoid.formFactor === PlasmaCore.Types.Horizontal && !main.oneLineMode
+            when: Plasmoid.formFactor === PlasmaCore.Types.Horizontal && !main.oneLineMode
 
             PropertyChanges {
                 target: main
@@ -181,7 +183,7 @@ Item {
 
         State {
             name: "horizontalPanelSmall"
-            when: plasmoid.formFactor === PlasmaCore.Types.Horizontal && main.oneLineMode
+            when: Plasmoid.formFactor === PlasmaCore.Types.Horizontal && main.oneLineMode
 
             PropertyChanges {
                 target: main
@@ -258,16 +260,16 @@ Item {
             PropertyChanges {
                 target: sizehelper
 
-                height: Math.min(main.height, 3 * theme.defaultFont.pixelSize)
+                height: Math.min(main.height, 3 * Kirigami.Theme.defaultFont.pixelSize)
 
                 fontSizeMode: Text.VerticalFit
-                font.pixelSize: 3 * theme.defaultFont.pixelSize
+                font.pixelSize: 3 * Kirigami.Theme.defaultFont.pixelSize
             }
         },
 
         State {
             name: "verticalPanel"
-            when: plasmoid.formFactor === PlasmaCore.Types.Vertical
+            when: Plasmoid.formFactor === PlasmaCore.Types.Vertical
 
             PropertyChanges {
                 target: main
@@ -275,14 +277,14 @@ Item {
                 Layout.fillWidth: true
                 //Layout.maximumHeight: main.showDate ? datela.text.length > 0 ? contentItem.height + dateLabel.paintedHeight : contentItem.height
                 Layout.maximumHeight: {
-                    if (main.width > units.gridUnit*3)
-                        return units.gridUnit*4
+                    if (main.width > Kirigami.Units.gridUnit*3)
+                        return Kirigami.Units.gridUnit*4
                     else
-                        if (main.width > units.gridUnit*2)
-                            return units.gridUnit*3.5
+                        if (main.width > Kirigami.Units.gridUnit*2)
+                            return Kirigami.Units.gridUnit*3.5
                         else
-                            if (main.width > units.gridUnit*1)
-                                return units.gridUnit*3
+                            if (main.width > Kirigami.Units.gridUnit*1)
+                                return Kirigami.Units.gridUnit*3
                 }
                 Layout.minimumHeight: Layout.maximumHeight
                 isVertical: true
@@ -315,7 +317,7 @@ Item {
                 height: main.showDate ? (timezoneLabel.text.length > 0 ? contentItem.height*0.33 : contentItem.height*0.41):(timezoneLabel.text.length > 0 ? contentItem.height*0.41 : contentItem.height*0.5) //<>sizehelper.contentHeight
                 width: main.width
 
-                font.pixelSize: Math.min(timeLabel.height, 3 * theme.defaultFont.pixelSize)
+                font.pixelSize: Math.min(timeLabel.height, 3 * Kirigami.Theme.defaultFont.pixelSize)
                 fontSizeMode: Text.VerticalFit
             }
             PropertyChanges {
@@ -344,7 +346,7 @@ Item {
                 width: main.width
 
                 fontSizeMode: Text.Fit
-                minimumPixelSize: Math.min(0.7 * theme.smallestFont.pixelSize, timeLabel.height)
+                minimumPixelSize: Math.min(0.7 * Kirigami.Theme.smallFont.pixelSize, timeLabel.height)
                 elide: Text.ElideRight
             }
 
@@ -369,20 +371,20 @@ Item {
                     return main.height
                 }
                 fontSizeMode: Text.HorizontalFit
-                font.pixelSize: 3 * theme.defaultFont.pixelSize
+                font.pixelSize: 3 * Kirigami.Theme.defaultFont.pixelSize
             }
         },
 
         State {
             name: "other"
-            when: plasmoid.formFactor !== PlasmaCore.Types.Vertical && plasmoid.formFactor !== PlasmaCore.Types.Horizontal
+            when: Plasmoid.formFactor !== PlasmaCore.Types.Vertical && Plasmoid.formFactor !== PlasmaCore.Types.Horizontal
 
             PropertyChanges {
                 target: main
                 Layout.fillHeight: false
                 Layout.fillWidth: false
-                Layout.minimumWidth: units.gridUnit * 3
-                Layout.minimumHeight: units.gridUnit * 3
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 3
+                Layout.minimumHeight: Kirigami.Units.gridUnit * 3
                 isVertical: true
             }
 
@@ -461,12 +463,14 @@ Item {
         id: mouseArea
 
         property int wheelDelta: 0
+        property bool wasExpanded: false
 
         anchors.fill: parent
 
-        onClicked: plasmoid.expanded = !plasmoid.expanded
-        onWheel: {
-            if (!plasmoid.configuration.wheelChangesTimezone) {
+        onPressed: wasExpanded = root.expanded
+        onClicked: root.expanded = !wasExpanded
+        onWheel: wheel => {
+            if (!Plasmoid.configuration.wheelChangesTimezone) {
                 return;
             }
 
@@ -484,14 +488,14 @@ Item {
                 newIndex++;
             }
 
-            if (newIndex >= plasmoid.configuration.selectedTimeZones.length) {
+            if (newIndex >= Plasmoid.configuration.selectedTimeZones.length) {
                 newIndex = 0;
             } else if (newIndex < 0) {
-                newIndex = plasmoid.configuration.selectedTimeZones.length - 1;
+                newIndex = Plasmoid.configuration.selectedTimeZones.length - 1;
             }
 
             if (newIndex != main.tzIndex) {
-                plasmoid.configuration.lastSelectedTimezone = plasmoid.configuration.selectedTimeZones[newIndex];
+                Plasmoid.configuration.lastSelectedTimezone = Plasmoid.configuration.selectedTimeZones[newIndex];
                 main.tzIndex = newIndex;
 
                 dataSource.dataChanged();
@@ -515,7 +519,7 @@ Item {
             verticalItemAlignment: Grid.AlignVCenter
 
             flow: Grid.TopToBottom
-            columnSpacing: units.smallSpacing
+            columnSpacing: Kirigami.Units.smallSpacing
             rowSpacing:    0
 
             Rectangle {
@@ -523,7 +527,7 @@ Item {
                 width: 1
                 visible: (main.showDate && main.oneLineMode && !main.isVertical) || (main.showDate && main.showSeparator && !main.isVertical)
 
-                color: theme.textColor
+                color: Kirigami.Theme.textColor
                 opacity: 0.4
             }
 
@@ -532,20 +536,24 @@ Item {
                 id: timeLabel
 
                 font {
-                    family: plasmoid.configuration.fontFamily || theme.defaultFont.family
-                    weight: plasmoid.configuration.boldText ? Font.Bold : theme.defaultFont.weight
-                    italic: plasmoid.configuration.italicText
+                    family: Plasmoid.configuration.fontFamily || Kirigami.Theme.defaultFont.family
+                    weight: Plasmoid.configuration.boldText ? Font.Bold : Kirigami.Theme.defaultFont.weight
+                    italic: Plasmoid.configuration.italicText
                     pixelSize: 1024
                 }
                 minimumPixelSize: 1
                 color: main.colorText
                 text: {
+                    // the data engine fills in asynchronously
+                    if (!dataSource.data[Plasmoid.configuration.lastSelectedTimezone]) {
+                        return "";
+                    }
                     // get the time for the given timezone from the dataengine
-                    var now = dataSource.data[plasmoid.configuration.lastSelectedTimezone]["DateTime"];
+                    var now = dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["DateTime"];
                     // get current UTC time
                     var msUTC = now.getTime() + (now.getTimezoneOffset() * 60000);
                     // add the dataengine TZ offset to it
-                    var currentTime = new Date(msUTC + (dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
+                    var currentTime = new Date(msUTC + (dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
 
                     main.currentTime = currentTime;
 
@@ -568,21 +576,25 @@ Item {
                 id: timeLabel2
                 visible: main.isVertical
                 font {
-                    family: plasmoid.configuration.fontFamily || theme.defaultFont.family
-                    weight: plasmoid.configuration.boldText ? Font.Bold : theme.defaultFont.weight
-                    italic: plasmoid.configuration.italicText
+                    family: Plasmoid.configuration.fontFamily || Kirigami.Theme.defaultFont.family
+                    weight: Plasmoid.configuration.boldText ? Font.Bold : Kirigami.Theme.defaultFont.weight
+                    italic: Plasmoid.configuration.italicText
                     pixelSize: 1024
                 }
                 minimumPixelSize: 1
                 color: main.colorText
 
                 text: {
+                    // the data engine fills in asynchronously
+                    if (!dataSource.data[Plasmoid.configuration.lastSelectedTimezone]) {
+                        return "";
+                    }
                     // get the time for the given timezone from the dataengine
-                    var now = dataSource.data[plasmoid.configuration.lastSelectedTimezone]["DateTime"];
+                    var now = dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["DateTime"];
                     // get current UTC time
                     var msUTC = now.getTime() + (now.getTimezoneOffset() * 60000);
                     // add the dataengine TZ offset to it
-                    var currentTime = new Date(msUTC + (dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
+                    var currentTime = new Date(msUTC + (dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
 
                     main.currentTime = currentTime;
                     return Qt.formatTime(currentTime, "mm");
@@ -681,15 +693,18 @@ Item {
     }
 
     function setupLabels() {
-        var showTimezone = main.showLocalTimezone || (plasmoid.configuration.lastSelectedTimezone !== "Local"
-                                                      && dataSource.data["Local"]["Timezone City"] !== dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Timezone City"]);
+        if (!dataSource.data["Local"] || !dataSource.data[Plasmoid.configuration.lastSelectedTimezone]) {
+            return;
+        }
+        var showTimezone = main.showLocalTimezone || (Plasmoid.configuration.lastSelectedTimezone !== "Local"
+                                                      && dataSource.data["Local"]["Timezone City"] !== dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Timezone City"]);
 
         var timezoneString = "";
 
         if (showTimezone) {
-            timezoneString = plasmoid.configuration.displayTimezoneAsCode ? dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Timezone Abbreviation"]
-                                                                          : TimezonesI18n.i18nCity(dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Timezone City"]);
-            timezoneLabel.text = (main.showDate || main.oneLineMode) && plasmoid.formFactor === PlasmaCore.Types.Horizontal ? "(" + timezoneString + ")" : timezoneString;
+            timezoneString = Plasmoid.configuration.displayTimezoneAsCode ? dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Timezone Abbreviation"]
+                                                                          : TimeZonesI18n.i18nCity(dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Timezone City"]);
+            timezoneLabel.text = (main.showDate || main.oneLineMode) && Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? "(" + timezoneString + ")" : timezoneString;
         } else {
             // this clears the label and that makes it hidden
             timezoneLabel.text = timezoneString;
@@ -732,7 +747,11 @@ Item {
 
     function dateTimeChanged()
     {
-        var doCorrections = false;
+        if (!dataSource.data["Local"]) {
+            return;
+        }
+        // labels were never set up because the data engine had no data yet
+        var doCorrections = sizehelper.text === "";
 
         if (main.showDate) {
             // If the date has changed, force size recalculation, because the day name
@@ -757,8 +776,8 @@ Item {
     }
 
     function setTimezoneIndex() {
-        for (var i = 0; i < plasmoid.configuration.selectedTimeZones.length; i++) {
-            if (plasmoid.configuration.selectedTimeZones[i] == plasmoid.configuration.lastSelectedTimezone) {
+        for (var i = 0; i < Plasmoid.configuration.selectedTimeZones.length; i++) {
+            if (Plasmoid.configuration.selectedTimeZones[i] == Plasmoid.configuration.lastSelectedTimezone) {
                 main.tzIndex = i;
                 break;
             }
@@ -767,18 +786,18 @@ Item {
 
     Component.onCompleted: {
         // Sort the timezones according to their offset
-        // Calling sort() directly on plasmoid.configuration.selectedTimeZones
+        // Calling sort() directly on Plasmoid.configuration.selectedTimeZones
         // has no effect, so sort a copy and then assign the copy to it
-        var sortArray = plasmoid.configuration.selectedTimeZones;
+        var sortArray = Plasmoid.configuration.selectedTimeZones;
         sortArray.sort(function(a, b) {
-            return dataSource.data[a]["Offset"] - dataSource.data[b]["Offset"];
+            return (dataSource.data[a]?.Offset ?? 0) - (dataSource.data[b]?.Offset ?? 0);
         });
-        plasmoid.configuration.selectedTimeZones = sortArray;
+        Plasmoid.configuration.selectedTimeZones = sortArray;
 
         setTimezoneIndex();
         tzOffset = -(new Date().getTimezoneOffset());
         dateTimeChanged();
         timeFormatCorrection(Qt.locale().timeFormat(Locale.ShortFormat));
-        dataSource.onDataChanged.connect(dateTimeChanged);
+        dataSource.dataChanged.connect(dateTimeChanged);
     }
 }

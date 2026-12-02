@@ -19,11 +19,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-import QtQuick 2.0
-import QtQml 2.2
+import QtQuick
 
-import org.kde.plasma.configuration 2.0
-import org.kde.plasma.calendar 2.0 as PlasmaCalendar
+import org.kde.plasma.plasmoid
+import org.kde.plasma.configuration
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
 
 ConfigModel {
     id: configModel
@@ -44,16 +44,29 @@ ConfigModel {
         source: "configTimeZones.qml"
     }
 
-    property Instantiator __eventPlugins: Instantiator {
-        model: PlasmaCalendar.EventPluginsManager.model
+    readonly property PlasmaCalendar.EventPluginsManager eventPluginsManager: PlasmaCalendar.EventPluginsManager {
+        Component.onCompleted: populateEnabledPluginsList(Plasmoid.configuration.enabledCalendarPlugins)
+    }
+
+    readonly property Instantiator __eventPlugins: Instantiator {
+        model: configModel.eventPluginsManager.model
         delegate: ConfigCategory {
-            name: model.display
-            icon: model.decoration
-            source: model.configUi
-            visible: plasmoid.configuration.enabledCalendarPlugins.indexOf(model.pluginPath) > -1
+            required property string display
+            required property string decoration
+            required property string configUi
+            required property string configModule
+            required property string configComponent
+            required property string pluginId
+
+            name: display
+            icon: decoration
+            source: configUi
+            configUiModule: configModule
+            configUiComponent: configComponent
+            visible: Plasmoid.configuration.enabledCalendarPlugins.indexOf(pluginId) > -1
         }
 
-        onObjectAdded: configModel.appendCategory(object)
-        onObjectRemoved: configModel.removeCategory(object)
+        onObjectAdded: (index, object) => configModel.appendCategory(object)
+        onObjectRemoved: (index, object) => configModel.removeCategory(object)
     }
 }

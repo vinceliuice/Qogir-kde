@@ -17,27 +17,28 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  2.010-1301, USA.
  */
 
-import QtQuick 2.0
-import QtQuick.Layouts 1.1
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.plasma.private.digitalclock 1.0
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.private.digitalclock
+import org.kde.kirigami as Kirigami
 
 Item {
     id: tooltipContentItem
 
-    property int preferredTextWidth: units.gridUnit * 20
+    property int preferredTextWidth: Kirigami.Units.gridUnit * 20
 
-    width: childrenRect.width + units.gridUnit
-    height: childrenRect.height + units.gridUnit
+    width: childrenRect.width + Kirigami.Units.gridUnit
+    height: childrenRect.height + Kirigami.Units.gridUnit
 
     LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
     function timeForZone(zone) {
-        var compactRepresentationItem = plasmoid.compactRepresentationItem;
-        if (!compactRepresentationItem) {
+        var compactRepresentationItem = root.compactRepresentationItem;
+        if (!compactRepresentationItem || !dataSource.data[zone] || !dataSource.data["Local"]) {
             return "";
         }
 
@@ -58,9 +59,12 @@ Item {
     }
 
     function nameForZone(zone) {
+        if (!dataSource.data[zone]) {
+            return "";
+        }
         // add the timezone string to the clock
-        var timezoneString = plasmoid.configuration.displayTimezoneAsCode ? dataSource.data[zone]["Timezone Abbreviation"]
-                                                                          : TimezonesI18n.i18nCity(dataSource.data[zone]["Timezone City"]);
+        var timezoneString = Plasmoid.configuration.displayTimezoneAsCode ? dataSource.data[zone]["Timezone Abbreviation"]
+                                                                          : TimeZonesI18n.i18nCity(dataSource.data[zone]["Timezone City"]);
 
         return timezoneString;
     }
@@ -69,17 +73,17 @@ Item {
         anchors {
             left: parent.left
             top: parent.top
-            margins: units.gridUnit / 2
+            margins: Kirigami.Units.gridUnit / 2
         }
 
-        spacing: units.largeSpacing
+        spacing: Kirigami.Units.largeSpacing
 
-        PlasmaCore.IconItem {
+        Kirigami.Icon {
             id: tooltipIcon
             source: "preferences-system-time"
             Layout.alignment: Qt.AlignTop
             visible: true
-            implicitWidth: units.iconSizes.medium
+            implicitWidth: Kirigami.Units.iconSizes.medium
             Layout.preferredWidth: implicitWidth
             Layout.preferredHeight: implicitWidth
         }
@@ -108,7 +112,7 @@ Item {
                 Layout.maximumWidth: preferredTextWidth
                 Layout.maximumHeight: childrenRect.height
                 columns: 2
-                visible: plasmoid.configuration.selectedTimeZones.length > 1
+                visible: Plasmoid.configuration.selectedTimeZones.length > 1
 
                 Repeater {
                     model: {
@@ -118,9 +122,9 @@ Item {
                         // be one Item with two Labels because that wouldn't work
                         // in a grid then
                         var timezones = [];
-                        for (var i = 0; i < plasmoid.configuration.selectedTimeZones.length; i++) {
-                            timezones.push(plasmoid.configuration.selectedTimeZones[i]);
-                            timezones.push(plasmoid.configuration.selectedTimeZones[i]);
+                        for (var i = 0; i < Plasmoid.configuration.selectedTimeZones.length; i++) {
+                            timezones.push(Plasmoid.configuration.selectedTimeZones[i]);
+                            timezones.push(Plasmoid.configuration.selectedTimeZones[i]);
                         }
 
                         return timezones;
@@ -133,7 +137,7 @@ Item {
 
                         wrapMode: Text.NoWrap
                         text: index % 2 == 0 ? nameForZone(modelData) : timeForZone(modelData)
-                        font.weight: modelData === plasmoid.configuration.lastSelectedTimezone ? Font.Bold : Font.Normal
+                        font.weight: modelData === Plasmoid.configuration.lastSelectedTimezone ? Font.Bold : Font.Normal
                         height: paintedHeight
                         elide: Text.ElideNone
                         opacity: 0.6

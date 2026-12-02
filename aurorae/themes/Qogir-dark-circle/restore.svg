@@ -33,7 +33,7 @@
        id="fg_color"
        osb:paint="solid">
       <stop
-         style="stop-color:#d3dae3;stop-opacity:1;"
+         style="stop-color:#e0e5eb;stop-opacity:1;"
          offset="0"
          id="stop1387" />
     </linearGradient>
@@ -80,7 +80,7 @@
        inkscape:connector-curvature="0"
        id="path527"
        d="m 57,-687.63782 v 2 h -2 l 10e-7,6.99999 6.999999,10e-6 v -2 h 2 l 10e-7,-7.00001 z m 1,1 h 5 v 5 h -1 v -4 h -4 z m -2,2 h 5 v 5 h -5 z"
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
   </g>
   <g
      id="inactive-center"
@@ -100,7 +100,7 @@
        inkscape:connector-curvature="0"
        id="path640"
        d="m 57,-687.63782 v 2 h -2 l 10e-7,6.99999 6.999999,10e-6 v -2 h 2 l 10e-7,-7.00001 z m 1,1 h 5 v 5 h -1 v -4 h -4 z m -2,2 h 5 v 5 h -5 z"
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
   </g>
   <g
      style="display:inline"
@@ -116,7 +116,7 @@
        y="-694.63782"
        ry="11.5" />
     <path
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        d="m 57,-687.63782 v 2 h -2 l 10e-7,6.99999 6.999999,10e-6 v -2 h 2 l 10e-7,-7.00001 z m 1,1 h 5 v 5 h -1 v -4 h -4 z m -2,2 h 5 v 5 h -5 z"
        id="path664"
        inkscape:connector-curvature="0"
@@ -136,7 +136,7 @@
        y="-694.63782"
        ry="11.5" />
     <path
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        d="m 57,-687.63782 v 2 h -2 l 10e-7,6.99999 6.999999,10e-6 v -2 h 2 l 10e-7,-7.00001 z m 1,1 h 5 v 5 h -1 v -4 h -4 z m -2,2 h 5 v 5 h -5 z"
        id="path688"
        inkscape:connector-curvature="0"
@@ -156,7 +156,7 @@
        y="-694.63782"
        ry="11.5" />
     <path
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.35043836;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        d="m 57,-687.63782 v 2 h -2 l 10e-7,6.99999 6.999999,10e-6 v -2 h 2 l 10e-7,-7.00001 z m 1,1 h 5 v 5 h -1 v -4 h -4 z m -2,2 h 5 v 5 h -5 z"
        id="path886"
        inkscape:connector-curvature="0"

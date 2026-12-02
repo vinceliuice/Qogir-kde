@@ -83,12 +83,13 @@ install() {
 
   mkdir -p                                                                           ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}
   cp -r ${SRC_DIR}/plasma/desktoptheme/Qogir/*                                       ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}
-  sed -i "s|Name=Qogir|Name=${name}${theme}${ELSE_DARK}|"                            ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}/metadata.desktop
-  sed -i "s/Qogir/${name}${theme}${ELSE_DARK}/g"                            ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}/metadata.json
-  sed -i "s|defaultWallpaperTheme=Qogir|defaultWallpaperTheme=${name}${theme}${ELSE_DARK}|" ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}/metadata.desktop
+  sed -i "s|\"Qogir\"|\"${name}${theme}${ELSE_DARK}\"|g; s|Qogir theme|${name}${theme}${ELSE_DARK} theme|" ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}/metadata.json
+  sed -i "s|defaultWallpaperTheme=Qogir|defaultWallpaperTheme=${name}${theme}${ELSE_DARK}|" ${PLASMA_DIR}/${name}${theme}${ELSE_DARK}/plasmarc
 
   if [[ ${color} == '-dark' ]]; then
     cp -r ${SRC_DIR}/color-schemes/${name}${a_theme}Dark.colors                      ${PLASMA_DIR}/${name}${theme}-dark/colors
+    # KSvg prefers .svgz over .svg, so the light .svgz would shadow the dark .svg override
+    rm -f ${PLASMA_DIR}/${name}${theme}-dark/widgets/panel-background.svgz
     cp -r ${SRC_DIR}/plasma/desktoptheme/Qogir-dark/*                                ${PLASMA_DIR}/${name}${theme}-dark
   else
     cp -r ${SRC_DIR}/color-schemes/${name}${a_theme}Light.colors                     ${PLASMA_DIR}/${name}${theme}/colors

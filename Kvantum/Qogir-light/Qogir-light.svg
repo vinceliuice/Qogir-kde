@@ -2694,7 +2694,7 @@
        inkscape:connector-curvature="0"
        id="path2464"
        d="m 89.429167,158.09375 c -0.293161,0 -0.529166,0.23601 -0.529166,0.52917 v 2.91041 c 0,0.29316 0.236005,0.52917 0.529166,0.52917 h 2.910417 c 0.293161,0 0.529167,-0.23601 0.529167,-0.52917 v -2.91041 c 0,-0.29316 -0.236006,-0.52917 -0.529167,-0.52917 z m 0,0.26458 h 2.910417 c 0.146579,0 0.264583,0.11801 0.264583,0.26459 v 2.91041 c 0,0.14658 -0.118004,0.26459 -0.264583,0.26459 h -2.910417 c -0.146579,0 -0.264583,-0.11801 -0.264583,-0.26459 v -2.91041 c 0,-0.14658 0.118004,-0.26459 0.264583,-0.26459 z"
-       style="color:#000000;display:inline;overflow:visible;visibility:visible;fill:#5c616c;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;enable-background:accumulate" />
+       style="color:#000000;display:inline;overflow:visible;visibility:visible;fill:#464853;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;enable-background:accumulate" />
   </g>
   <g
      id="menu-radio-normal"
@@ -2712,7 +2712,7 @@
        inkscape:connector-curvature="0"
        id="path2470"
        d="m 110.19896,158.09375 a 1.984375,1.984375 0 0 0 -1.98438,1.98438 1.984375,1.984375 0 0 0 1.98438,1.98437 1.984375,1.984375 0 0 0 1.98437,-1.98437 1.984375,1.984375 0 0 0 -1.98437,-1.98438 z m 0,0.26458 a 1.7197923,1.7197923 0 0 1 1.71979,1.7198 1.7197923,1.7197923 0 0 1 -1.71979,1.71979 1.7197923,1.7197923 0 0 1 -1.71979,-1.71979 1.7197923,1.7197923 0 0 1 1.71979,-1.7198 z"
-       style="opacity:1;fill:#5c616c;fill-opacity:1;stroke:none;stroke-width:0.23345588;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers" />
+       style="opacity:1;fill:#464853;fill-opacity:1;stroke:none;stroke-width:0.23345588;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers" />
   </g>
   <path
      inkscape:connector-curvature="0"

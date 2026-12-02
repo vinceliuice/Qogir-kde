@@ -7,12 +7,13 @@
             }
         ],
         "Category": "",
-        "Dependencies": [],
         "Description": "Qogir theme for plasma",
         "EnabledByDefault": true,
         "Id": "Qogir",
-        "License": "GPL 3.0",
+        "License": "GPL-3.0",
         "Name": "Qogir",
-        "Version": "0.1"
-    }
+        "Version": "1.2",
+        "Website": "https://github.com/vinceliuice/Qogir-kde"
+    },
+    "X-Plasma-API": "5.0"
 }

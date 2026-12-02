@@ -20,16 +20,17 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-import QtQuick 2.0
-import QtQuick.Controls 1.0 as QtControls
-import QtQuick.Layouts 1.0 as QtLayouts
-import org.kde.plasma.calendar 2.0 as PlasmaCalendar
-import QtQuick.Dialogs 1.2
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+import QtQuick.Dialogs as QtDialogs
 
-Item {
+import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCMUtils
+
+KCMUtils.SimpleKCM {
     id: appearancePage
-    width: childrenRect.width
-    height: childrenRect.height
 
     signal configurationChanged
 
@@ -45,269 +46,193 @@ Item {
     property alias cfg_showDate: showDate.checked
     property alias cfg_showSeparator: showSeparator.checked
     property string cfg_dateFormat: "shortDate"
-    property alias cfg_use24hFormat: use24hFormat.checkedState
+    property alias cfg_use24hFormat: use24hFormat.checkState
     property alias cfg_customDateFormat: customDateFormat.text
     property alias cfg_spinboxHorizontalPercentage: spinboxHorizontalPercentage.value
 
-    property alias  cfg_backgroundColorCheckBox: backgroundColorCheckBox.checked
-    property string cfg_backgroundColor: colorRect.color// "black"
+    property alias cfg_backgroundColorCheckBox: backgroundColorCheckBox.checked
+    property string cfg_backgroundColor: "black"
 
-
-    onCfg_fontFamilyChanged: {
-        // HACK by the time we populate our model and/or the ComboBox is finished the value is still undefined
-        if (cfg_fontFamily) {
-            for (var i = 0, j = fontsModel.count; i < j; ++i) {
-                if (fontsModel.get(i).value == cfg_fontFamily) {
-                    fontFamilyComboBox.currentIndex = i
-                    break
-                }
-            }
+    Kirigami.FormLayout {
+        Item {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Information")
         }
-    }
 
-    ListModel {
-        id: fontsModel
-        Component.onCompleted: {
-            var arr = [] // use temp array to avoid constant binding stuff
-            arr.push({text: i18nc("Use default font", "Default"), value: ""})
-
-            var fonts = Qt.fontFamilies()
-            var foundIndex = 0
-            for (var i = 0, j = fonts.length; i < j; ++i) {
-                arr.push({text: fonts[i], value: fonts[i]})
-            }
-            append(arr)
+        QQC2.CheckBox {
+            id: showDate
+            text: i18n("Show date")
         }
-    }
 
-    QtLayouts.ColumnLayout {
-        anchors.left: parent.left
+        QQC2.CheckBox {
+            id: showSeparator
+            enabled: showDate.checked
+            text: i18n("Show separator")
+        }
 
-        QtControls.GroupBox {
-            QtLayouts.Layout.fillWidth: true
-            title: i18n("Information")
-            flat: true
+        QQC2.CheckBox {
+            id: showSeconds
+            text: i18n("Show seconds")
+        }
 
-            QtLayouts.ColumnLayout {
-                QtControls.CheckBox {
-                    id: showDate
-                    text: i18n("Show date")
+        QQC2.CheckBox {
+            id: use24hFormat
+            tristate: true
+            text: i18nc("Checkbox label; means 24h clock format, without am/pm", "Use 24-hour Clock")
+        }
+
+        QQC2.CheckBox {
+            id: showLocalTimezone
+            text: i18n("Show local time zone")
+        }
+
+        QQC2.ButtonGroup { id: timezoneDisplayType }
+
+        QQC2.RadioButton {
+            id: timezoneCityRadio
+            Kirigami.FormData.label: i18n("Display time zone as:")
+            text: i18n("Time zone city")
+            checked: !timezoneCodeRadio.checked
+            QQC2.ButtonGroup.group: timezoneDisplayType
+        }
+
+        QQC2.RadioButton {
+            id: timezoneCodeRadio
+            text: i18n("Time zone code")
+            QQC2.ButtonGroup.group: timezoneDisplayType
+        }
+
+        QQC2.ComboBox {
+            id: dateFormat
+            Kirigami.FormData.label: i18n("Date format:")
+            enabled: showDate.checked
+            textRole: "label"
+            model: [
+                {
+                    'label': i18n("Long Date"),
+                    'name': "longDate"
+                },
+                {
+                    'label': i18n("Short Date"),
+                    'name': "shortDate"
+                },
+                {
+                    'label': i18n("ISO Date"),
+                    'name': "isoDate"
+                },
+                {
+                    'label': i18nc("custom date format", "Custom"),
+                    'name': "custom"
                 }
+            ]
+            currentIndex: model.findIndex(item => item.name === appearancePage.cfg_dateFormat)
+            onActivated: index => appearancePage.cfg_dateFormat = model[index].name
+        }
 
-                QtControls.CheckBox {
-                    id: showSeparator
-                    enabled: showDate.checked
-                    text: i18n("Show separator")
-                }
+        QQC2.TextField {
+            id: customDateFormat
+            Layout.fillWidth: true
+            visible: appearancePage.cfg_dateFormat === "custom"
+            enabled: showDate.checked
+        }
 
-                QtControls.CheckBox {
-                    id: showSeconds
-                    text: i18n("Show seconds")
-                }
-
-                QtControls.CheckBox {
-                    id: use24hFormat
-                    text: i18nc("Checkbox label; means 24h clock format, without am/pm", "Use 24-hour Clock")
-                }
-
-                QtControls.CheckBox {
-                    id: showLocalTimezone
-                    text: i18n("Show local time zone")
-                }
-
-                QtControls.Label {
-                    text: i18n("Display time zone as:")
-                }
-
-                QtControls.GroupBox {
-                    QtLayouts.Layout.fillWidth: true
-                    flat: true
-                    QtLayouts.ColumnLayout {
-
-                        QtControls.ExclusiveGroup { id: timezoneDisplayType }
-
-                        QtControls.RadioButton {
-                            id: timezoneCityRadio
-                            text: i18n("Time zone city")
-                            exclusiveGroup: timezoneDisplayType
-                        }
-
-                        QtControls.RadioButton {
-                            id: timezoneCodeRadio
-                            text: i18n("Time zone code")
-                            exclusiveGroup: timezoneDisplayType
-                        }
-                    }
-                }
-
-                QtLayouts.RowLayout {
-                    QtControls.Label {
-                        text: i18n("Date format:")
-                    }
-
-                    QtControls.ComboBox {
-                        id: dateFormat
-                        enabled: showDate.checked
-                        textRole: "label"
-                        model: [
-                            {
-                                'label': i18n("Long Date"),
-                                'name': "longDate"
-                            },
-                            {
-                                'label': i18n("Short Date"),
-                                'name': "shortDate"
-                            },
-                            {
-                                'label': i18n("ISO Date"),
-                                'name': "isoDate"
-                            },
-                            {
-                                'label': i18nc("custom date format", "Custom"),
-                                'name': "custom"
-                            }
-                        ]
-                        onCurrentIndexChanged: cfg_dateFormat = model[currentIndex]["name"]
-
-                        Component.onCompleted: {
-                            for (var i = 0; i < model.length; i++) {
-                                if (model[i]["name"] == plasmoid.configuration.dateFormat) {
-                                    dateFormat.currentIndex = i;
-                                }
-                            }
-                        }
-                    }
-                }
-                QtControls.TextField {
-                    id: customDateFormat
-                    QtLayouts.Layout.fillWidth: true
-                    visible: cfg_dateFormat == "custom"
-                    enabled: showDate.checked
-                }
-
-                QtControls.Label {
-                    text: i18n("<a href=\"http://doc.qt.io/qt-5/qml-qtqml-qt.html#formatDateTime-method\">Time Format Documentation</a>")
-                    visible: cfg_dateFormat == "custom"
-                    wrapMode: Text.Wrap
-                    QtLayouts.Layout.preferredWidth: QtLayouts.Layout.maximumWidth
-                    QtLayouts.Layout.maximumWidth: units.gridUnit * 16
-
-                    onLinkActivated: Qt.openUrlExternally(link)
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.NoButton // We don't want to eat clicks on the Label
-                        cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    }
-                }
+        QQC2.Label {
+            text: i18n("<a href=\"https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method\">Time Format Documentation</a>")
+            visible: appearancePage.cfg_dateFormat === "custom"
+            wrapMode: Text.Wrap
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 16
+            onLinkActivated: link => Qt.openUrlExternally(link)
+            HoverHandler {
+                cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
             }
         }
 
-        QtLayouts.RowLayout {
-            QtLayouts.Layout.fillWidth: true
+        Item {
+            Kirigami.FormData.isSection: true
+        }
 
-            QtControls.Label {
-                text: i18n("Font style:")
-            }
+        RowLayout {
+            Kirigami.FormData.label: i18n("Font style:")
+            Layout.fillWidth: true
 
-            QtControls.ComboBox {
+            QQC2.ComboBox {
                 id: fontFamilyComboBox
-                QtLayouts.Layout.fillWidth: true
-                // ComboBox's sizing is just utterly broken
-                QtLayouts.Layout.minimumWidth: units.gridUnit * 10
-                model: fontsModel
-                // doesn't autodeduce from model because we manually populate it
+                Layout.fillWidth: true
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 10
                 textRole: "text"
-
-                onCurrentIndexChanged: {
-                    var current = model.get(currentIndex)
-                    if (current) {
-                        cfg_fontFamily = current.value
-                        appearancePage.configurationChanged()
-                    }
-                }
+                valueRole: "value"
+                model: [{text: i18nc("Use default font", "Default"), value: ""}]
+                    .concat(Qt.fontFamilies().map(font => ({text: font, value: font})))
+                currentIndex: Math.max(0, indexOfValue(appearancePage.cfg_fontFamily))
+                onActivated: appearancePage.cfg_fontFamily = currentValue
             }
 
-            QtControls.Button {
+            QQC2.Button {
                 id: boldCheckBox
-                tooltip: i18n("Bold text")
-                iconName: "format-text-bold"
+                icon.name: "format-text-bold"
                 checkable: true
-                Accessible.name: tooltip
+                display: QQC2.AbstractButton.IconOnly
+                text: i18n("Bold text")
+                QQC2.ToolTip.text: text
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
 
-            QtControls.Button {
+            QQC2.Button {
                 id: italicCheckBox
-                tooltip: i18n("Italic text")
-                iconName: "format-text-italic"
+                icon.name: "format-text-italic"
                 checkable: true
-                Accessible.name: tooltip
+                display: QQC2.AbstractButton.IconOnly
+                text: i18n("Italic text")
+                QQC2.ToolTip.text: text
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
         }
-        QtLayouts.RowLayout {
-            QtLayouts.Layout.fillWidth: true
 
-            QtControls.SpinBox {
+        RowLayout {
+            QQC2.SpinBox {
                 id: spinboxHorizontalPercentage
-                decimals: 0
-                minimumValue: 30;
-                maximumValue: 100;
-                value: 90;
-                stepSize : 5
+                from: 30
+                to: 100
+                value: 90
+                stepSize: 5
             }
-            QtControls.Label {
+            QQC2.Label {
                 text: i18n("% Height percentage of horizontal panel")
             }
-
         }
 
-        QtLayouts.RowLayout {
-            QtLayouts.Layout.fillWidth: true
-            QtControls.RadioButton {
+        RowLayout {
+            QQC2.CheckBox {
                 id: backgroundColorCheckBox
                 text: i18n("Color of text:")
-                //checked: true
-                onCheckedChanged: {
-                    backgroundImageCheckBox.checked = !backgroundColorCheckBox.checked
-                }
             }
 
-            QtControls.Button {
+            QQC2.Button {
                 id: colorButton
-                width:  24
-                height: 24
-                enabled:  backgroundColorCheckBox.checked
+                implicitWidth: Kirigami.Units.gridUnit * 2
+                enabled: backgroundColorCheckBox.checked
                 opacity: backgroundColorCheckBox.checked ? 1 : 0.5
-                text: i18n("    ")
+                Accessible.name: i18n("Color of text:")
+                onClicked: colorDialog.open()
+
                 Rectangle {
-                    id: colorRect
                     anchors.fill: parent
+                    anchors.margins: Kirigami.Units.smallSpacing
                     border.color: "lightgray"
                     border.width: 1
                     radius: 4
-                    color: cfg_backgroundColor
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: colorDialog.open()
+                    color: appearancePage.cfg_backgroundColor
                 }
             }
 
-            ColorDialog {
+            QtDialogs.ColorDialog {
                 id: colorDialog
-                title: "Select Background Color"
-                currentColor: cfg_backgroundColor
-                onAccepted: {
-                    cfg_backgroundColor = colorDialog.color
-                }
+                title: i18n("Select Background Color")
+                selectedColor: appearancePage.cfg_backgroundColor
+                onAccepted: appearancePage.cfg_backgroundColor = selectedColor
             }
-        }
-    }
-
-    Component.onCompleted: {
-        if (plasmoid.configuration.displayTimezoneAsCode) {
-            timezoneCodeRadio.checked = true;
-        } else {
-            timezoneCityRadio.checked = true;
         }
     }
 }

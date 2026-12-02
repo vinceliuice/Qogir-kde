@@ -25,3 +25,6 @@ theme=__aurorae__svg__Qogir-light-circle
 
 [plasmarc][Theme]
 name=Qogir-ubuntu
+
+[ksplashrc][KSplash]
+Theme=com.github.vinceliuice.Qogir-ubuntu-light

@@ -33,7 +33,7 @@
        id="fg_color"
        osb:paint="solid">
       <stop
-         style="stop-color:#5c616c;stop-opacity:1;"
+         style="stop-color:#4a4c59;stop-opacity:1;"
          offset="0"
          id="stop1387" />
     </linearGradient>
@@ -85,7 +85,7 @@
        height="0.99999738"
        width="9"
        id="rect509"
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
   </g>
   <g
      id="inactive-center"
@@ -107,7 +107,7 @@
        height="0.99999738"
        width="9"
        id="rect628"
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers" />
   </g>
   <g
      style="display:inline"
@@ -123,7 +123,7 @@
        y="-693.63782"
        ry="11.5" />
     <rect
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        id="rect652"
        width="9"
        height="0.99999738"
@@ -145,7 +145,7 @@
        y="-693.63782"
        ry="11.5" />
     <rect
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        id="rect676"
        width="9"
        height="0.99999738"
@@ -167,7 +167,7 @@
        y="-693.63782"
        ry="11.5" />
     <rect
-       style="opacity:1;fill:#d3dae3;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
+       style="opacity:1;fill:#e0e5eb;fill-opacity:1;stroke:none;stroke-width:0.47140455;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.49411765;paint-order:stroke fill markers"
        id="rect886"
        width="9"
        height="0.99999738"

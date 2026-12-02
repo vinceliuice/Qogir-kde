@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "vinceliuice@hotmail.com",
+                "Name": "vince liuice"
+            }
+        ],
+        "EnabledByDefault": true,
+        "Id": "org.github.desktop.QogirPanel",
+        "License": "GPL 3.0",
+        "Name": "Qogir Panel",
+        "Name[zh_CN]": "Qogir 面板",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "plasmashell"
+}
