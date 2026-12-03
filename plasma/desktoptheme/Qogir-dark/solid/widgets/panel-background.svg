@@ -181,7 +181,7 @@
        y="-51"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect16"
        style="opacity:1" />
   </g>
@@ -217,7 +217,7 @@
        y="-51"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect25"
        style="opacity:1" />
   </g>
@@ -253,7 +253,7 @@
        y="916.35999"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect34"
        style="opacity:1" />
   </g>
@@ -266,7 +266,7 @@
        y="916.35999"
        width="6"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect37"
        style="opacity:1" />
   </g>
@@ -286,7 +286,7 @@
        y="916.35999"
        width="32"
        height="32"
-       fill="currentColor"
+       fill="#21232b"
        id="rect42"
        style="opacity:1" />
   </g>

@@ -89,7 +89,7 @@
        width="80"
        height="3"
        fill="currentColor"
-       opacity=".1"
+       opacity="0"
        id="rect6" />
   </g>
   <g
@@ -99,10 +99,10 @@
        class="ColorScheme-Text"
        x="30"
        y="359.36"
-       width="10"
+       width="4"
        height="3"
        fill="currentColor"
-       opacity=".1"
+       opacity="0"
        id="rect9" />
   </g>
   <g
@@ -112,10 +112,10 @@
        class="ColorScheme-Text"
        x="120"
        y="359.36"
-       width="10"
+       width="4"
        height="3"
        fill="currentColor"
-       opacity=".1"
+       opacity="0"
        id="rect12" />
   </g>
   <rect
@@ -123,10 +123,10 @@
      class="ColorScheme-Text"
      x="266"
      y="435"
-     width="10"
+     width="4"
      height="12"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="south-active-tab-center"
      class="ColorScheme-Text"
@@ -141,10 +141,10 @@
      class="ColorScheme-Text"
      x="356"
      y="435"
-     width="10"
+     width="4"
      height="12"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="south-active-tab-bottomright"
      x="356"
@@ -341,10 +341,10 @@
      transform="scale(-1)"
      x="-373"
      y="-226"
-     width="10"
+     width="4"
      height="12"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="north-active-tab-center"
      class="ColorScheme-Text"
@@ -361,20 +361,20 @@
      transform="scale(-1)"
      x="-283"
      y="-226"
-     width="10"
+     width="4"
      height="12"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="north-active-tab-topleft"
      class="ColorScheme-Text"
      transform="scale(-1)"
      x="-283"
      y="-214"
-     width="10"
+     width="4"
      height="4"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="north-active-tab-top"
      class="ColorScheme-Text"
@@ -384,17 +384,17 @@
      width="80"
      height="4"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <rect
      id="north-active-tab-topright"
      class="ColorScheme-Text"
      transform="scale(-1)"
      x="-373"
      y="-214"
-     width="10"
+     width="4"
      height="4"
      fill="currentColor"
-     opacity=".1" />
+     opacity="0" />
   <g
      id="north-active-tab-bottom"
      transform="matrix(1 0 0 .66667 243 -12.573)">

@@ -18,59 +18,54 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-import QtQuick 2.0
-import QtQuick.Controls 1.0 as QtControls
-import QtQuick.Layouts 1.0 as QtLayouts
-import org.kde.plasma.calendar 2.0 as PlasmaCalendar
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 
-Item {
+import org.kde.plasma.plasmoid
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCMUtils
+
+KCMUtils.SimpleKCM {
     id: calendarPage
-    width: childrenRect.width
-    height: childrenRect.height
 
     signal configurationChanged
 
     property alias cfg_showWeekNumbers: showWeekNumbers.checked
 
-    function saveConfig()
-    {
-        plasmoid.configuration.enabledCalendarPlugins = PlasmaCalendar.EventPluginsManager.enabledPlugins;
+    function saveConfig() {
+        Plasmoid.configuration.enabledCalendarPlugins = eventPluginsManager.enabledPlugins;
     }
 
-    QtLayouts.ColumnLayout {
-        anchors.left: parent.left
-        QtControls.CheckBox {
+    PlasmaCalendar.EventPluginsManager {
+        id: eventPluginsManager
+        Component.onCompleted: populateEnabledPluginsList(Plasmoid.configuration.enabledCalendarPlugins)
+    }
+
+    Kirigami.FormLayout {
+        QQC2.CheckBox {
             id: showWeekNumbers
             text: i18n("Show week numbers in Calendar")
         }
 
-        QtControls.GroupBox {
-            QtLayouts.Layout.fillWidth: true
-            title: i18n("Available Calendar Plugins")
-            flat: true
+        Item {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Available Calendar Plugins")
+        }
 
-            QtLayouts.ColumnLayout {
-                Repeater {
-                    id: calendarPluginsRepeater
-                    model: PlasmaCalendar.EventPluginsManager.model
-                    delegate: QtLayouts.RowLayout {
-                        QtControls.CheckBox {
-                            text: model.display
-                            checked: model.checked
-                            onClicked: {
-                                //needed for model's setData to be called
-                                model.checked = checked;
-                                calendarPage.configurationChanged();
-                            }
-                        }
-                    }
+        Repeater {
+            model: eventPluginsManager.model
+            delegate: QQC2.CheckBox {
+                required property var model
+                text: model.display
+                checked: model.checked
+                onClicked: {
+                    //needed for model's setData to be called
+                    model.checked = checked;
+                    calendarPage.configurationChanged();
                 }
             }
         }
     }
-
-    Component.onCompleted: {
-        PlasmaCalendar.EventPluginsManager.populateEnabledPluginsList(plasmoid.configuration.enabledCalendarPlugins);
-    }
 }
-

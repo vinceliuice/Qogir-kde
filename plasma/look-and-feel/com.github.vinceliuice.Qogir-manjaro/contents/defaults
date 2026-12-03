@@ -25,3 +25,6 @@ theme=__aurorae__svg__Qogir-circle
 
 [plasmarc][Theme]
 name=Qogir-manjaro-dark
+
+[ksplashrc][KSplash]
+Theme=com.github.vinceliuice.Qogir-manjaro

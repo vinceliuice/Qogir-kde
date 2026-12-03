@@ -33,7 +33,7 @@
        id="fg_color"
        osb:paint="solid">
       <stop
-         style="stop-color:#d3dae3;stop-opacity:1;"
+         style="stop-color:#e0e5eb;stop-opacity:1;"
          offset="0"
          id="stop1387" />
     </linearGradient>

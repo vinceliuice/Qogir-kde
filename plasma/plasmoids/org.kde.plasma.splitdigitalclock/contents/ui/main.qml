@@ -15,46 +15,49 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-import QtQuick 2.0
-import QtQuick.Layouts 1.1
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.kquickcontrolsaddons 2.0
-import org.kde.plasma.private.digitalclock 1.0
-import org.kde.kquickcontrolsaddons 2.0
-import org.kde.plasma.calendar 2.0 as PlasmaCalendar
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCMUtils
+import org.kde.config as KConfig
 
-Item {
+PlasmoidItem {
     id: root
 
-    width: units.gridUnit * 10
-    height: units.gridUnit * 4
+    width: Kirigami.Units.gridUnit * 10
+    height: Kirigami.Units.gridUnit * 4
     property string dateFormatString: setDateFormatString()
     property date tzDate: {
+        if (!dataSource.data[Plasmoid.configuration.lastSelectedTimezone]) {
+            return new Date();
+        }
         // get the time for the given timezone from the dataengine
-        var now = dataSource.data[plasmoid.configuration.lastSelectedTimezone]["DateTime"];
+        var now = dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["DateTime"];
         // get current UTC time
         var msUTC = now.getTime() + (now.getTimezoneOffset() * 60000);
         // add the dataengine TZ offset to it
-        return new Date(msUTC + (dataSource.data[plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
+        return new Date(msUTC + (dataSource.data[Plasmoid.configuration.lastSelectedTimezone]["Offset"] * 1000));
     }
 
     function initTimezones() {
         var tz  = Array()
-        if (plasmoid.configuration.selectedTimeZones.indexOf("Local") === -1) {
+        if (Plasmoid.configuration.selectedTimeZones.indexOf("Local") === -1) {
             tz.push("Local");
         }
-        root.allTimezones = tz.concat(plasmoid.configuration.selectedTimeZones);
+        root.allTimezones = tz.concat(Plasmoid.configuration.selectedTimeZones);
     }
 
-    Plasmoid.preferredRepresentation: Plasmoid.compactRepresentation
-    Plasmoid.compactRepresentation: DigitalClock { }
-    Plasmoid.fullRepresentation: CalendarView { }
-    Plasmoid.backgroundHints: "NoBackground"
+    preferredRepresentation: compactRepresentation
+    compactRepresentation: DigitalClock { }
+    fullRepresentation: CalendarView { }
+    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+    hideOnWindowDeactivate: !Plasmoid.configuration.pin
 
-    Plasmoid.toolTipItem: Loader {
+    toolTipItem: Loader {
         id: tooltipLoader
 
         Layout.minimumWidth: item ? item.width : 0
@@ -65,20 +68,24 @@ Item {
         source: "Tooltip.qml"
     }
 
+    readonly property PlasmaCalendar.EventPluginsManager eventPluginsManager: PlasmaCalendar.EventPluginsManager {
+        enabledPlugins: Plasmoid.configuration.enabledCalendarPlugins
+    }
+
     //We need Local to be *always* present, even if not disaplayed as
     //it's used for formatting in ToolTip.dateTimeChanged()
     property var allTimezones
     Connections {
-        target: plasmoid.configuration
-        onSelectedTimeZonesChanged: root.initTimezones();
+        target: Plasmoid.configuration
+        function onSelectedTimeZonesChanged() { root.initTimezones(); }
     }
 
-    PlasmaCore.DataSource {
+    P5Support.DataSource {
         id: dataSource
         engine: "time"
         connectedSources: allTimezones
-        interval: plasmoid.configuration.showSeconds ? 1000 : 60000
-        intervalAlignment: plasmoid.configuration.showSeconds ? PlasmaCore.Types.NoAlignment : PlasmaCore.Types.AlignToMinute
+        interval: Plasmoid.configuration.showSeconds ? 1000 : 60000
+        intervalAlignment: Plasmoid.configuration.showSeconds ? P5Support.Types.NoAlignment : P5Support.Types.AlignToMinute
     }
 
     function setDateFormatString() {
@@ -91,25 +98,21 @@ Item {
         return format;
     }
 
-    function action_clockkcm() {
-        KCMShell.open("clock");
-    }
-
-    function action_formatskcm() {
-        KCMShell.open("formats");
-    }
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Adjust Date and Time…")
+            icon.name: "preferences-system-time"
+            visible: KConfig.KAuthorized.authorizeControlModule("kcm_clock")
+            onTriggered: KCMUtils.KCMLauncher.openSystemSettings("kcm_clock")
+        },
+        PlasmaCore.Action {
+            text: i18n("Set Time Format…")
+            visible: KConfig.KAuthorized.authorizeControlModule("kcm_regionandlang")
+            onTriggered: KCMUtils.KCMLauncher.openSystemSettings("kcm_regionandlang")
+        }
+    ]
 
     Component.onCompleted: {
         root.initTimezones();
-        if (KCMShell.authorize("clock.desktop").length > 0) {
-            plasmoid.setAction("clockkcm", i18n("Adjust Date and Time..."), "preferences-system-time");
-        }
-        if (KCMShell.authorize("formats.desktop").length > 0) {
-            plasmoid.setAction("formatskcm", i18n("Set Time Format..."));
-        }
-
-        // Set the list of enabled plugins from config
-        // to the manager
-        PlasmaCalendar.EventPluginsManager.enabledPlugins = plasmoid.configuration.enabledCalendarPlugins;
     }
 }

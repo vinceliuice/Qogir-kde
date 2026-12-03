@@ -1,16 +1,22 @@
-import QtQuick 2.0
+import QtQuick
+import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
 
-QtObject {
+Item {
 	id: config
+
+	// Read the Button color set, as Plasma 5's theme.buttonBackgroundColor did
+	Kirigami.Theme.colorSet: Kirigami.Theme.Button
+	Kirigami.Theme.inherit: false
 
 	// Colors
 	function alpha(c, newAlpha) {
 		return Qt.rgba(c.r, c.g, c.b, newAlpha)
 	}
-	property color defaultEdgeColor: alpha(theme.textColor, 0.4)
-	property color defaultHoveredColor: theme.buttonBackgroundColor
-	property color defaultPressedColor: theme.buttonHoverColor
-	property color edgeColor: plasmoid.configuration.edgeColor || defaultEdgeColor
-	property color hoveredColor: plasmoid.configuration.hoveredColor || defaultHoveredColor
-	property color pressedColor: plasmoid.configuration.pressedColor || defaultPressedColor
+	property color defaultEdgeColor: alpha(Kirigami.Theme.textColor, 0.4)
+	property color defaultHoveredColor: Kirigami.Theme.backgroundColor
+	property color defaultPressedColor: Kirigami.Theme.hoverColor
+	property color edgeColor: Plasmoid.configuration.edgeColor || defaultEdgeColor
+	property color hoveredColor: Plasmoid.configuration.hoveredColor || defaultHoveredColor
+	property color pressedColor: Plasmoid.configuration.pressedColor || defaultPressedColor
 }

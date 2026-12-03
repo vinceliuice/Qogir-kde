@@ -1,30 +1,25 @@
 {
+    "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Authors": [
             {
-                "Email": "adhe",
-                "Name": "adhemarks@gmail.com"
+                "Email": "adhemarks2@gmail.com",
+                "Name": "Adhe"
             }
         ],
         "Category": "Date and Time",
         "Description": "Time displayed in a split digital format",
+        "EnabledByDefault": true,
         "Icon": "preferences-system-time",
         "Id": "org.kde.plasma.splitdigitalclock",
         "License": "GPL-2.0+",
         "Name": "Split Digital Clock",
-       
-        "ServiceTypes": [
-            "Plasma/Applet"
-        ],
-        "Version": "3.0",
-        "Website": "plasma.kde.org"
+        "Version": "4.0",
+        "Website": "https://github.com/vinceliuice/Qogir-kde"
     },
-    "X-KDE-ParentApp": "",
-    "X-Plasma-API": "declarativeappletscript",
-    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": [
         "org.kde.plasma.time",
         "org.kde.plasma.date"
-    ],
-    "X-Plasma-RemoteLocation": ""
+    ]
 }
